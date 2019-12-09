@@ -1,0 +1,20 @@
+## Integration goals
+
+The goal of this integration is to accelerate the networking of k8s clusters that use Calico thanks to [FD.io VPP](https://fd.io/docs/vpp/master/).
+
+VPP-enabled nodes will be compatible with regular ones - meaning that it will be possible to have a cluster with some VPP-enabled nodes and some regular nodes, and that it will be easy to migrate a cluster from regular networking to VPP-accelerated networking.
+
+This integration will not have any additional requirements compared to a regular Calico setup. In particular, it will not be required for the nodes to have a management network interface distinct from the dataplane one, although having one could make node management simpler.
+
+The deployment should be as simple as applying a yaml file for a new cluster.
+
+
+## Architecture
+
+Calico and k8s have several components that need to configure VPP in order for a VPP accelerated node to be functional:
+* CNI : the CNI plugin will be adapted to create a VPP tap interface instead of a veth.
+* BGP routing : the BGP routing daemon will be modified to redistribute container routes, and configure routes in VPP instaed of the kernel. GoBGP will be used for this purpose instead of bird.
+* Felix : felix is Calico's policy agent. A VPP specific dataplane will be implemented for Felix to configure VPP ACLs instead of iptables rules.
+* Kube-proxy : an equivalent of kube-proxy will configure service load balancing rules in VPP.
+
+All these components, and VPP itself, will run in a single DaemonSet pod on all VPP-enabled nodes - replacing the calico-node pod.
