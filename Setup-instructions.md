@@ -40,7 +40,7 @@ The default values are correct for the vagrant test cluster, so you do not need 
 
 Then apply the YAML file:
 ```
-kubectl apply calico-vpp.yaml
+kubectl apply -f calico-vpp.yaml
 ```
 
 
