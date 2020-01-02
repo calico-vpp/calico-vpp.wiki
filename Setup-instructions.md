@@ -1,6 +1,6 @@
 # Step 0 : provision a Kubernetes cluster
 
-You may skip this step if you already have a new Kubernetes cluster available for testing. Otherwise, follow these steps to create a 3-node (1 master, 2 minions) Kubernetes cluster on a machine.
+You may skip this step if you already have a new Kubernetes cluster available for testing. Otherwise, follow these steps to create a 3-VM (1 master, 2 minions) Kubernetes cluster on a machine.
 
 ## Requirements
 - Hardware requirements: 16 CPU, 64GB RAM, 100GB disk
@@ -13,7 +13,7 @@ git clone --branch calicovpp/3.9.1 https://github.com/calico-vpp/k8s-vagrant-mul
 cd calicovpp-test-cluster
 ```
 
-Then load the cluster configuration from calicovpp.env, and start the cluster. These commands can take a few minutes to complete as the nodes are provisioned and configured.
+Then load the cluster configuration from calicovpp.env, and start the cluster. This can take several minutes as the nodes are provisioned and configured.
 ```
 source calicovpp.env
 make up
@@ -22,19 +22,38 @@ Check that your cluster is up and running:
 ```
 kubectl get nodes
 ```
-
+You should see the master and two nodes. They will have the status `NotReady` as the CNI hasn't been configured yet.
 
 # Step 1 : Calico-VPP CNI installation
 
+Start by getting the Calico-VPP YAML file:
+```
+wget https://github.com/calico-vpp/calico-vpp/raw/75f4d63e33f28395e1e26a0ac40f33f2e219f564/etc/k8s/calico-vpp.yaml
+```
 
+Two things need to be configured in the ConfigMap that is defined at the top of this file:
+- The physical interface that VPP will use: `vpp_dataplane_interface`. This needs to be the name of a configured Linux interface. VPP will replicate the configuration of this interface, including addresses and routes. 
+- The Kubernetes service CIDR: `service_prefix`. You can retrieve it by running:
+```kubectl cluster-info dump | grep -m 1 service-cluster-ip-range```
+
+The default values are correct for the vagrant test cluster, so you do not need to change anything if you followed the instructions above to create the Kubernetes cluster.
+
+Then apply the YAML file:
+```
+kubectl apply calico-vpp.yaml
+```
 
 
 # Step 2 : Testing
+
+You can now create pods on this kubernetes cluster, just as you would on any cluster. Pod interfaces will be tap interfaces provided by VPP.
 
 
 # Known limitations
 
 This initial release has a number of limitations:
 - Calico policies are not implemented
-- The only supported service type is ClusterIP
 - IPv6 is not supported
+- Calico encapsulations and the NAT-Outgoing feature are not supported. All Calico IP Pools must have `ipipMode` and `vxlanMode` set to `Never`, and `natOutgoing` set to `false`
+- The only supported service type is ClusterIP
+
