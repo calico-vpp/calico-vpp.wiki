@@ -44,6 +44,8 @@ Two things need to be configured in the ConfigMap that is defined at the top of 
 - The Kubernetes service CIDR: `service_prefix`. You can retrieve it by running:
 ```kubectl cluster-info dump | grep -m 1 service-cluster-ip-range```
 
+You can additionally customize the IP range for the default Calico IPv4 pool, `default_ipv4_pool_cidr`.
+
 The default values are correct for the vagrant test cluster, so you do not need to change anything if you followed the instructions above to create the Kubernetes cluster.
 
 Then apply the YAML file:
