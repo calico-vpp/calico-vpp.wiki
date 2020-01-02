@@ -3,6 +3,7 @@
 If you already have a new Kubernetes cluster available for testing, ensure the following on all nodes:
 - At least 1024 2MB hugepages are available (`sysctl -w vm.nr_hugepages=1024`)
 - The uio_pci_generic kernel module is loaded (`modprobe uio_pci_generic`)
+
 You can then skip to the CNI installation.
 
 Otherwise, follow these steps to create a 3-VM (1 master, 2 minions) Kubernetes cluster on a machine.
