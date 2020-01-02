@@ -24,6 +24,8 @@ kubectl get nodes
 ```
 You should see the master and two nodes. They will have the status `NotReady` as the CNI hasn't been configured yet.
 
+You can run `make help` to see additional management commands for the cluster.
+
 # Step 1 : Calico-VPP CNI installation
 
 Start by getting the Calico-VPP YAML file:
