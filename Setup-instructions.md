@@ -62,8 +62,8 @@ You can now create pods on this kubernetes cluster, just as you would on any clu
 # Known limitations
 
 This initial release has a number of limitations:
-- Calico policies are not implemented
-- IPv6 is not supported
-- Calico encapsulations and the NAT-Outgoing feature are not supported. All Calico IP Pools must have `ipipMode` and `vxlanMode` set to `Never`, and `natOutgoing` set to `false`
-- The only supported service type is ClusterIP
+- Calico policies are not yet implemented
+- IPv6 is not yet supported
+- Calico encapsulations and the NAT-Outgoing feature are not yet supported. All Calico IP Pools must have `ipipMode` and `vxlanMode` set to `Never`, and `natOutgoing` set to `false`
+- The only supported service type is ClusterIP for the moment
 
