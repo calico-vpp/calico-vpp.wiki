@@ -23,4 +23,8 @@ Calico and k8s have several components that need to configure VPP in order for a
 * Felix : felix is Calico's policy agent. A VPP specific dataplane will be implemented for Felix to configure VPP ACLs instead of iptables rules.
 * Kube-proxy : an equivalent of kube-proxy will configure service load balancing and DNAT rules in VPP.
 
-All these components, and VPP itself, will run in a single DaemonSet pod on all VPP-enabled nodes - replacing the calico-node pod.
+All these components, and VPP itself, will run in a single DaemonSet pod on all VPP-enabled nodes - extending the calico-node pod.
+
+![Implementation architecture](https://user-images.githubusercontent.com/4441775/71729414-ee0f0300-2e3f-11ea-8b69-d23c69e8b921.png)
+
+
