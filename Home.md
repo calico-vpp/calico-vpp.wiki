@@ -25,6 +25,7 @@ Calico and k8s have several components that need to configure VPP in order for a
 
 All these components, and VPP itself, run in a single DaemonSet pod on all VPP-enabled nodes - extending the calico-node pod.
 
-![Implementation architecture](https://user-images.githubusercontent.com/4441775/71729414-ee0f0300-2e3f-11ea-8b69-d23c69e8b921.png)
+![Implementation architecture](https://user-images.githubusercontent.com/4441775/71731165-52cc5c80-2e44-11ea-8fb7-8a3b881d625d.png)
+
 
 
