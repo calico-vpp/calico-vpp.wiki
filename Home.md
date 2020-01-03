@@ -12,18 +12,18 @@ This integration will not have any additional requirements compared to a regular
 
 The deployment should be as simple as applying a yaml file for a new cluster.
 
-An additional goal of this project is to propose to Calico the few changes required to have a fully pluggable dataplane interface (see [projectcalico/cni-plugin#818](https://github.com/projectcalico/cni-plugin/issues/818)).
+An additional goal of this project is to propose to Calico the few changes required to have a fully pluggable dataplane interface (for instance [projectcalico/cni-plugin#818](https://github.com/projectcalico/cni-plugin/issues/818)).
 
 
 ## Architecture
 
-Calico and k8s have several components that need to configure VPP in order for a VPP accelerated node to be functional:
-* CNI : the CNI plugin will be adapted to create a VPP tap interface instead of a veth.
-* BGP routing : the BGP routing daemon will be modified to redistribute container routes, and configure routes in VPP instaed of the kernel. GoBGP will be used for this purpose instead of bird.
+Calico and k8s have several components that need to configure VPP in order for a VPP accelerated node to be functional. The following components are adapted to configure VPP instead of the kernel:
+* CNI : the CNI plugin is adapted to create a VPP tap interface instead of a veth. A patched version of the regular Calico CNI sends a gRPC request on an unix socket (CNI socket) to request the creation and configuration of a VPP tap. 
+* BGP routing : GoBGP is embedded in the Calico VPP agent and is configured according to the contents of the Calico datastore. It programs learned routes in VPP and announces prefixes assigned to the local node.
 * Felix : felix is Calico's policy agent. A VPP specific dataplane will be implemented for Felix to configure VPP ACLs instead of iptables rules.
-* Kube-proxy : an equivalent of kube-proxy will configure service load balancing and DNAT rules in VPP.
+* Kube-proxy : an equivalent of kube-proxy configures load balancing and DNAT rules in VPP for Kubernetes services.
 
-All these components, and VPP itself, will run in a single DaemonSet pod on all VPP-enabled nodes - extending the calico-node pod.
+All these components, and VPP itself, run in a single DaemonSet pod on all VPP-enabled nodes - extending the calico-node pod.
 
 ![Implementation architecture](https://user-images.githubusercontent.com/4441775/71729414-ee0f0300-2e3f-11ea-8b69-d23c69e8b921.png)
 
