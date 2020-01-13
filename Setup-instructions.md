@@ -20,6 +20,8 @@ cd calicovpp-test-cluster
 ```
 
 Then load the cluster configuration from calicovpp.env, and start the cluster. This can take several minutes as the nodes are provisioned and configured.
+
+Note: by default, the VMs are configured to use 8.8.8.8 as DNS server. If this server is unreachable in your environment, edit the `DNS_SERVER` variable in `calicovpp.env` before running the following commands. You can only configure one server at this time.
 ```
 source calicovpp.env
 make up
