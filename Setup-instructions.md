@@ -10,7 +10,7 @@ Otherwise, follow these steps to create a 3-VM (1 master, 2 minions) Kubernetes 
 
 ## Requirements
 - Hardware requirements: 16 CPU, 64GB RAM, 100GB disk
-- Software requirements: vagrant, virtualbox (6.0), openssl, make, git, kubectl
+- Software requirements: vagrant (2.2+), virtualbox (6.0), openssl, make, git, kubectl
 
 ## Cluster setup
 Start by downloading a kubeadm wrapper that will allow us to quicly setup a cluster:
