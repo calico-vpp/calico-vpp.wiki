@@ -38,7 +38,7 @@ You can run `make help` to see additional management commands for the cluster.
 
 Start by getting the Calico-VPP YAML file:
 ```
-wget https://github.com/calico-vpp/calico-vpp/raw/7b2346c84b8e42e5f66cfbe4544043fdf7e0a980/etc/k8s/calico-vpp.yaml
+wget https://github.com/calico-vpp/calico-vpp/raw/b6011cf39492ef5e4b385fcae7d22e282c103987/etc/k8s/calico-vpp.yaml
 ```
 
 Two things need to be configured in the ConfigMap that is defined at the top of this file:
