@@ -3,6 +3,7 @@
 If you already have a new Kubernetes cluster available for testing, ensure the following on all nodes:
 - At least 1024 2MB hugepages are available (`sysctl -w vm.nr_hugepages=1024`)
 - The uio_pci_generic kernel module is loaded (`modprobe uio_pci_generic`)
+- Swap is disabled (`swapoff -a`)
 
 You can then skip to the CNI installation.
 
